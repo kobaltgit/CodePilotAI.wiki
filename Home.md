@@ -1,53 +1,51 @@
 # Tutorial: CodePilotAI
 
-`CodePilotAI` - это *универсальный ИИ-ассистент*, созданный для помощи программистам во взаимодействии с кодовой базой. Он позволяет вести **диалог с языковой моделью Google Gemini**, используя файлы проекта (как с GitHub, так и локальные) в качестве контекста. Приложение способно *интеллектуально анализировать код*, создавая **краткие обзоры** и разбивая файлы на логические блоки для более эффективного общения с ИИ. Все рабочие сессии, включая историю чата и результаты анализа, могут быть **сохранены и загружены**, позволяя продолжить работу в любой момент.
+CodePilotAI is a **universal AI assistant** designed to *intelligently interact with your codebase*. It allows you to **chat with Google Gemini**, providing the AI with *context from your GitHub repositories or local project folders*. The application leverages advanced parsing with **Tree-sitter** to create concise file summaries and code chunks, enabling the AI to give more accurate and context-aware responses. It also offers features like session management, customizable settings, and a user-friendly interface with code highlighting and real-time logging.
 
 
 **Source Repository:** [https://github.com/kobaltgit/CodePilotAI](https://github.com/kobaltgit/CodePilotAI)
 
 ```mermaid
 flowchart TD
-    A0["Модель Чата (ChatModel)
+    A0["Application Core Logic (MVVM Pattern)
 "]
-    A1["Модель Представления Чата (ChatViewModel)
+    A1["User Interface (UI) & Interaction
 "]
-    A2["Анализатор Проекта (SummarizerWorker)
+    A2["Codebase Analysis & Context Generation
 "]
-    A3["Менеджер GitHub (GitHubManager)
+    A3["AI Integration
 "]
-    A4["Менеджер Базы Данных (DBManager)
+    A4["Data Persistence & Configuration
 "]
-    A5["Главное Окно Приложения (MainWindow)
+    A5["Application Utilities & Infrastructure
 "]
-    A6["Окно Просмотра Логов (LogViewerWindow)
-"]
-    A0 -- "Уведомляет об изменениях" --> A1
-    A1 -- "Отправляет команды" --> A0
-    A0 -- "Запускает анализ" --> A2
-    A2 -- "Передает результаты" --> A0
-    A0 -- "Управляет GitHub" --> A3
-    A0 -- "Управляет данными" --> A4
-    A1 -- "Предоставляет данные UI" --> A5
-    A5 -- "Обрабатывает ввод" --> A1
-    A5 -- "Открывает окно" --> A6
+    A1 -- "Sends User Commands" --> A0
+    A0 -- "Updates Display" --> A1
+    A0 -- "Initiates AI Request" --> A3
+    A3 -- "Sends AI Response" --> A0
+    A0 -- "Triggers Analysis" --> A2
+    A2 -- "Provides Context" --> A0
+    A0 -- "Manages Persistence" --> A4
+    A4 -- "Provides Data" --> A0
+    A0 -- "Initializes Utilities" --> A5
+    A5 -- "Reports Status" --> A0
+    A2 -- "Uses AI for Summaries" --> A3
 ```
 
 ## Chapters
 
-1. [Главное Окно Приложения (MainWindow)
-](01_главное_окно_приложения__mainwindow__.md)
-2. [Модель Представления Чата (ChatViewModel)
-](02_модель_представления_чата__chatviewmodel__.md)
-3. [Модель Чата (ChatModel)
-](03_модель_чата__chatmodel__.md)
-4. [Анализатор Проекта (SummarizerWorker)
-](04_анализатор_проекта__summarizerworker__.md)
-5. [Менеджер GitHub (GitHubManager)
-](05_менеджер_github__githubmanager__.md)
-6. [Менеджер Базы Данных (DBManager)
-](06_менеджер_базы_данных__dbmanager__.md)
-7. [Окно Просмотра Логов (LogViewerWindow)
-](07_окно_просмотра_логов__logviewerwindow__.md)
+1. [Codebase Analysis & Context Generation
+](01_codebase_analysis___context_generation_.md)
+2. [AI Integration
+](02_ai_integration_.md)
+3. [Application Core Logic (MVVM Pattern)
+](03_application_core_logic__mvvm_pattern__.md)
+4. [User Interface (UI) & Interaction
+](04_user_interface__ui____interaction_.md)
+5. [Data Persistence & Configuration
+](05_data_persistence___configuration_.md)
+6. [Application Utilities & Infrastructure
+](06_application_utilities___infrastructure_.md)
 
 
 ---
